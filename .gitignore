@@ -11,3 +11,4 @@ alacritty/.config/alacritty/themes/noctalia.toml
 ghostty/.config/ghostty/themes/noctalia
 nvim/.config/nvim/lua/matugen.lua
 noctalia/.config/noctalia/plugins/daily-wallpaper/downloads/
+__pycache__/

@@ -1,0 +1,17 @@
+# System unit (not a user unit): it needs the `input` (and `openrazer`, for the Razer mouse) groups without adding the user to it.
+# Install: sudo install -m644 ~/.config/kvm/kvm-switch.service /etc/systemd/system/
+#          sudo systemctl enable --now kvm-switch.service
+[Unit]
+Description=Keyboard-only KVM switch (Mod+Shift+Right -> blade, Mod+Shift+Left -> back)
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+User=zacsek
+SupplementaryGroups=input openrazer
+ExecStart=/usr/bin/python3 /home/zacsek/.local/bin/kvm-switch.py
+Restart=always
+RestartSec=2
+
+[Install]
+WantedBy=multi-user.target

@@ -11,6 +11,7 @@ Compatible with [dotfiles_ansible_installer](https://github.com/zacsek/dotfiles_
 | Package | Description |
 |---|---|
 | [`screenshots`](./screenshots) | Automatic screenshot file path copier for Wayland/CopyQ |
+| [`kvm`](./kvm) | Keyboard-only KVM switch: share phoenix's keyboard/mouse with blade over SSH |
 | [`sh`](./sh) | Shell configurations (`zsh`, `bash`, aliases, completions, environment) |
 | [`nvim`](./nvim) | Neovim configuration based on [NvChad](https://nvchad.com/) |
 | [`vim`](./vim) | Classic Vim setup with plugins |
@@ -42,6 +43,10 @@ stow -t ~ screenshots
 ---
 
 ## Package Details
+
+### KVM switch (`kvm/`)
+
+Keyboard-only switch that shares phoenix's keyboard and mouse with the `blade` laptop over SSH (`Mod+Shift+Right` → blade, `Mod+Shift+Left` → back). See **[KVM_SWITCH.md](./KVM_SWITCH.md)** for how it works, install steps for both machines, and troubleshooting.
 
 ### Screenshots (`screenshots/`)
 

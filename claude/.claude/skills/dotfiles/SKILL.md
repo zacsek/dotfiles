@@ -31,6 +31,7 @@ symlinks into it, so the edit is live immediately.
 | `vim` | `~/.vimrc`, `~/.vim/` | legacy vim (vim-plug) — nvim is the real editor | [references/other.md](references/other.md) |
 | `nix-home-manager` | `~/.config/nix/` + `flake.nix`/`home.nix` | package list synced with `bom.txt` | [references/other.md](references/other.md) |
 | `screenshots` | `~/.local/bin/`, `~/.config/systemd/user/` | screenshot-path watcher daemon | README.md |
+| `kvm` | `~/.local/bin/kvm-*.py`, `~/.config/kvm/` | keyboard-only KVM switch to blade over SSH (system unit in /etc) | README.md |
 | `claude` | `~/.claude/skills/dotfiles/` | this skill | — |
 
 Read only the reference file for the area you are touching.
