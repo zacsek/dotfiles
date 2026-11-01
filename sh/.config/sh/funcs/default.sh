@@ -67,6 +67,37 @@ forgejo_add_remote() {
 : "${SCAN_DEVICE_HP:=airscan:e0:HP Officejet 5740 series [C739CA]}"
 : "${SCAN_DEVICE_BROTHER:=}"
 
+# ocr_setup [LANG...] : install ocr/scan prerequisites on CachyOS/Arch (default langs: hun eng deu)
+ocr_setup() {
+    if [ "$1" = "-h" ]; then
+        echo "usage: ocr_setup [LANG...]   e.g. ocr_setup hun eng deu fra (default: hun eng deu)"
+        return 0
+    fi
+    if ! command -v pacman &>/dev/null; then echo "ocr_setup: pacman not found (CachyOS/Arch only)" >&2; return 1; fi
+    local aur
+    if command -v paru &>/dev/null; then aur=paru
+    elif command -v yay &>/dev/null; then aur=yay
+    else echo "ocr_setup: need paru or yay for AUR packages (ocrmypdf)" >&2; return 1; fi
+
+    local langs=("$@") l
+    [ ${#langs[@]} -eq 0 ] && langs=(hun eng deu)
+
+    # repo: OCR engine + ocrmypdf optional helpers (--clean, --optimize) + scanning
+    local repo=(tesseract tesseract-data-osd ghostscript unpaper pngquant img2pdf sane sane-airscan)
+    for l in "${langs[@]}"; do repo+=("tesseract-data-$l"); done
+    # AUR: ocrmypdf itself, jbig2enc for better --optimize compression
+    local aurpkgs=(ocrmypdf jbig2enc)
+
+    echo "ocr_setup: repo: ${repo[*]}"
+    sudo pacman -S --needed "${repo[@]}" || return 1
+    # build AUR python packages against system python, not mise's (missing python-build etc.)
+    local syspath
+    syspath="$(printf '%s' "$PATH" | tr ':' '\n' | grep -v '/mise/' | paste -sd: -)"
+    echo "ocr_setup: AUR ($aur): ${aurpkgs[*]}"
+    PATH="$syspath" "$aur" -S --needed "${aurpkgs[@]}" || return 1
+    echo "ocr_setup: done; languages: $(tesseract --list-langs 2>/dev/null | tail -n +2 | grep -v osd | tr '\n' ' ')"
+}
+
 # ocr -l LANGS [-r] file.pdf... : OCR each PDF into <name>_ocr.pdf
 ocr() {
     local OPTIND=1 opt langs="" raw=0
