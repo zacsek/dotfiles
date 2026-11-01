@@ -1,5 +1,6 @@
 ---
 name: dotfiles
+model: sonnet
 description: >
   Map and workflow for zacsek's GNU Stow dotfiles repo at ~/.dotfiles. Use whenever finding, reading,
   adding or changing ANY personal config: shell (zsh/bash aliases, functions, env vars, PATH, completions,
@@ -64,13 +65,16 @@ To change colors permanently, override them in a non-generated file (e.g. `cfg/l
 
 ## Workflow for any change
 
+**Lookups** ("where is X configured", "what does Y do"): answer from the package map + one `rg`; skip the
+workflow below and don't open reference files unless the answer isn't in the map.
+
 1. Locate the right file with the map above; read the surrounding section and match its style
    (section headers, indentation — niri uses tabs, Lua uses 2 spaces, settings.json 4 spaces).
-2. Check for collisions before adding a key/alias/name (`rg` the repo; for niri also the F&F defaults).
+2. Only when adding a new key/alias/name: check for collisions (one `rg` over the repo; for niri also the F&F defaults).
    If a keybind or alias would shadow an existing one, ask the user before overriding and suggest a free alternative.
 3. Edit in `~/.dotfiles`.
-4. Validate (per-area command in the reference file): `zsh -n`/`bash -n`, `niri validate`,
-   `nvim --headless +qa`, `python3 -m json.tool`, etc.
+4. Run the one validator for the file type you touched (`zsh -n`/`bash -n`, `niri validate`,
+   `nvim --headless +qa`, `python3 -m json.tool`); don't read the reference file just to find it.
 5. Update companion docs when relevant: `nvim/.config/nvim/MAPPINGS.md` for nvim mappings,
    `README.md` package table for new packages, `bom.txt` + `home.nix` for new CLI tools,
    `MANUAL_INSTALLS.md` for non-scriptable installs.
