@@ -532,7 +532,7 @@
         "screenUnlock": "",
         "session": "",
         "startup": "bash /home/zacsek/.local/share/feathers-and-flame/script/cmd/noct-start.sh",
-        "wallpaperChange": "bash /home/zacsek/.local/share/feathers-and-flame/script/cmd/wallpaper.sh hook --clear && /home/zacsek/.config/noctalia/sync_sddm_wallpaper.sh"
+        "wallpaperChange": "bash /home/zacsek/.config/noctalia/plugins/daily-wallpaper/snapshot-info.sh \"$1\"; bash /home/zacsek/.local/share/feathers-and-flame/script/cmd/wallpaper.sh hook --clear && /home/zacsek/.config/noctalia/sync_sddm_wallpaper.sh"
     },
     "idle": {
         "customCommands": "[{\"name\":\"Screensaver\",\"timeout\":480,\"command\":\"bash /home/zacsek/.local/share/feathers-and-flame/script/cmd/screensaver.sh\",\"resumeCommand\":\"\"}]",
