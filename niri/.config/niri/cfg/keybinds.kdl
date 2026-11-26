@@ -29,6 +29,7 @@ binds {
 
 	Mod+K hotkey-overlay-title="KeePassXC" { spawn "keepassxc"; }
 	Mod+G hotkey-overlay-title="GIMP" { spawn "gimp"; }
+	Mod+H hotkey-overlay-title="Herdr" { spawn "/home/zacsek/.local/bin/herdr-app"; } // overrides F&F focus-left (arrows still work)
   Mod+S hotkey-overlay-title="Sublime Text" { spawn "subl"; }
 
 	// Open clipboard manager

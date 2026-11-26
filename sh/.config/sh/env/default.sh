@@ -12,3 +12,4 @@ elif [ -n "$BASH_VERSION" ]; then
     export PROMPT_COMMAND='history -a' # save history after each command, so multiple terminals are consistent
     export EDITOR="/usr/bin/vim"
 fi
+export GHIDRA_INSTALL_DIR="$HOME/opt/ghidra_12.1.4_PUBLIC"  # rea-agents 6.7 accepts Ghidra 12.1.x only

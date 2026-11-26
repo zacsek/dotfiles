@@ -53,10 +53,6 @@ if command -v direnv &>/dev/null; then
     eval "$(direnv hook zsh)"
 fi
 
-if [ -f "$HOME/.atuin/bin/env" ]; then
-    . "$HOME/.atuin/bin/env"
-fi
-
 # Atuin only on Ctrl-R; Up/Down keep zsh's own (per-terminal) history
 if command -v atuin &>/dev/null; then
     eval "$(atuin init zsh --disable-up-arrow)"

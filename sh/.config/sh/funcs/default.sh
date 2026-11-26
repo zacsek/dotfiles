@@ -227,3 +227,8 @@ examples:
 
     [ -n "$langs" ] && ocr -l "$langs" "$name.pdf"
 }
+
+# rea (rea-agents): Ghidra needs a full JDK >= 21; the system default is a JRE 21, so pin JDK 27 for rea only
+rea() {
+    JAVA_HOME=/usr/lib/jvm/java-27-openjdk command rea "$@"
+}
