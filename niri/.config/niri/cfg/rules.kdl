@@ -19,6 +19,11 @@ window-rule {
 }
 
 window-rule {
+    match app-id="herdr-app"
+    open-maximized true
+}
+
+window-rule {
     match app-id="com.github.hluk.copyq"
 
     open-floating true
@@ -42,12 +47,10 @@ window-rule {
 }
 
 window-rule {
-    // Open specified Steam games in fullscreen mode
-    match app-id="steam_app_1874880" // Arma Reforger (Proton)
+    // Open Steam games in fullscreen mode.
+    // Proton (and many native) games get app-id "steam_app_<appid>".
+    match app-id=r#"^steam_app_\d+$"#
     match title="Arma Reforger"
-
-    // To open ALL Steam Proton games in fullscreen, uncomment the line below:
-    // match app-id=r#"steam_app_\d+"#
 
     open-fullscreen true
 }
