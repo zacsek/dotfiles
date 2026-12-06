@@ -48,6 +48,10 @@ stow -t ~ screenshots
 
 Keyboard-only switch that shares phoenix's keyboard and mouse with the `blade` laptop over SSH (`Mod+Shift+Right` → blade, `Mod+Shift+Left` → back). See **[KVM_SWITCH.md](./KVM_SWITCH.md)** for how it works, install steps for both machines, and troubleshooting.
 
+### Sonos audio output (not stowed)
+
+Makes the Sonos Play:1 selectable as a **Sonos** output in the sound dropdown. AirConnect's `airupnp` bridge runs as a systemd user service and presents the speaker as an AirPlay receiver; PipeWire's `raop-discover` module (`pipewire-zeroconf`) then adds it as an output. The `yt2sonos` shell function plays a single YouTube video's audio on the speaker. The service and PipeWire config live outside this repo, so see **[SONOS.md](./SONOS.md)** for their full contents, setup steps, firewall rule, troubleshooting and removal.
+
 ### Screenshots (`screenshots/`)
 
 A lightweight daemon that monitors `~/Pictures/Screenshots/` using Linux kernel `inotify`. When a screenshot is saved (e.g. from Niri), it:
