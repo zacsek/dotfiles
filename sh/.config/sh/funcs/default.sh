@@ -232,3 +232,21 @@ examples:
 rea() {
     JAVA_HOME=/usr/lib/jvm/java-27-openjdk command rea "$@"
 }
+
+# yt2sonos <youtube-url> [room]: download a YouTube video's audio and play it on a Sonos speaker
+# (room defaults to $SONOS_ROOM or "Living Room"; needs yt-dlp + soco-cli; blocks while playing, Ctrl-C stops)
+yt2sonos() {
+    if [ -z "$1" ]; then
+        echo "usage: yt2sonos <youtube-url> [room]" >&2
+        return 1
+    fi
+    local room="${2:-${SONOS_ROOM:-Living Room}}"
+    local dir="$HOME/Music/yt-sonos"
+    local file
+    mkdir -p -- "$dir"
+    file=$(yt-dlp -q --no-warnings --no-playlist -x --audio-format mp3 \
+        -o "$dir/%(title)s [%(id)s].%(ext)s" --print after_move:filepath -- "$1") || return 1
+    [ -f "$file" ] || { echo "yt2sonos: download failed" >&2; return 1; }
+    echo "▶ $(basename -- "$file") → $room"
+    sonos "$room" play_file "$file"
+}

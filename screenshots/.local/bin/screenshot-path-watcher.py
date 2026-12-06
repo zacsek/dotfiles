@@ -19,6 +19,10 @@ EVENT_SIZE = struct.calcsize(EVENT_FMT)
 last_processed = {}
 lock = threading.Lock()
 
+def copyq_eval(script):
+    r = subprocess.run(["copyq", "eval", script], capture_output=True, text=True, check=False)
+    return r.stdout.strip()
+
 def process_screenshot(filepath):
     try:
         # 1. Send desktop notification once
@@ -26,44 +30,39 @@ def process_screenshot(filepath):
             "notify-send",
             "-a", "Screenshot",
             "-i", filepath,
-            "Screenshot Path Copied",
-            filepath
+            "Screenshot Copied",
+            f"Image is in the clipboard; path saved as CopyQ item 1\n{filepath}"
         ], check=False)
 
-        # 2. Wait 350ms for Niri/compositor to finish writing raw image to clipboard/CopyQ
-        time.sleep(0.35)
+        # 2. Wait (up to ~2s) for Niri's copy of THIS screenshot to land in CopyQ as the top item.
+        #    The image stays at row 0 and remains the active clipboard selection.
+        #    Niri encodes the clipboard PNG separately from the file, so the bytes differ slightly;
+        #    match on size (observed within ~1%) so an older image on top isn't mistaken for it.
+        file_size = os.path.getsize(filepath)
+        image_on_top = False
+        for _ in range(20):
+            top_size = copyq_eval(
+                'print(str(read("?", 0)).indexOf("image/png") >= 0 ? read("image/png", 0).length : -1)'
+            )
+            if top_size.lstrip("-").isdigit() and int(top_size) > 0 \
+                    and abs(int(top_size) - file_size) <= 0.05 * file_size:
+                image_on_top = True
+                break
+            time.sleep(0.1)
 
-        # 3. Deduplicate and place filepath at row 0 in CopyQ
-        escaped_path = filepath.replace('"', '\\"')
-        copyq_script = f"""
+        # 3. Deduplicate and add the file path to CopyQ history right below the image
+        #    (row 1), without selecting it, so the clipboard keeps the image.
+        #    If no image showed up (e.g. screenshot not copied to clipboard), put the path on top.
+        escaped_path = filepath.replace("\\", "\\\\").replace('"', '\\"')
+        row = 1 if image_on_top else 0
+        copyq_eval(f"""
         for (var i = 10; i >= 0; --i) {{
             if (str(read("text/plain", i)) === "{escaped_path}") {{
                 remove(i);
             }}
         }}
-        insert(0, "{escaped_path}");
-        selectItems(0);
-        select(0);
-        """
-        subprocess.run(["copyq", "eval", copyq_script], check=False)
-        subprocess.run(["wl-copy", filepath], check=False)
-
-        # 4. Verification pass: if compositor was slow and pushed an image after 350ms, fix it cleanly
-        time.sleep(0.4)
-        verify_script = f"""
-        if (str(read("text/plain", 0)) !== "{escaped_path}") {{
-            for (var i = 10; i >= 0; --i) {{
-                if (str(read("text/plain", i)) === "{escaped_path}") {{
-                    remove(i);
-                }}
-            }}
-            insert(0, "{escaped_path}");
-            selectItems(0);
-            select(0);
-        }}
-        """
-        subprocess.run(["copyq", "eval", verify_script], check=False)
-        subprocess.run(["wl-copy", filepath], check=False)
+        insert({row}, "{escaped_path}");
+        """)
 
     except Exception as e:
         print(f"Error processing screenshot: {e}", file=sys.stderr)

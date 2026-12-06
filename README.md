@@ -51,9 +51,9 @@ Keyboard-only switch that shares phoenix's keyboard and mouse with the `blade` l
 ### Screenshots (`screenshots/`)
 
 A lightweight daemon that monitors `~/Pictures/Screenshots/` using Linux kernel `inotify`. When a screenshot is saved (e.g. from Niri), it:
-1. Pushes the full file path string to the Wayland clipboard (`wl-copy`).
-2. Inserts and selects the file path as slot `0` (top item) in [CopyQ](https://github.com/hluk/CopyQ), preventing raw image data from overtaking the active text queue.
-3. Sends a desktop notification with a thumbnail preview.
+1. Sends a desktop notification with a thumbnail preview.
+2. Leaves the screenshot **image** as the active clipboard selection and slot `0` (top item) in [CopyQ](https://github.com/hluk/CopyQ).
+3. Adds the full file path as slot `1` in CopyQ right below the image (not selected), deduplicating older copies. If the image never shows up in CopyQ, the path goes to slot `0` instead.
 
 #### Files:
 - `.local/bin/screenshot-path-watcher.py` — Python inotify watcher daemon.
