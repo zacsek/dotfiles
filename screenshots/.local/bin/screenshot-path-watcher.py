@@ -31,7 +31,7 @@ def process_screenshot(filepath):
             "-a", "Screenshot",
             "-i", filepath,
             "Screenshot Copied",
-            f"Image is in the clipboard; path saved as CopyQ item 1\n{filepath}"
+            f"Image + path in the clipboard; path in primary (middle-click)\n{filepath}"
         ], check=False)
 
         # 2. Wait (up to ~2s) for Niri's copy of THIS screenshot to land in CopyQ as the top item.
@@ -50,19 +50,28 @@ def process_screenshot(filepath):
                 break
             time.sleep(0.1)
 
-        # 3. Deduplicate and add the file path to CopyQ history right below the image
-        #    (row 1), without selecting it, so the clipboard keeps the image.
-        #    If no image showed up (e.g. screenshot not copied to clipboard), put the path on top.
+        # 3. Make ONE clipboard entry carrying both formats:
+        #      image/png  -> apps that take images (browser, GIMP, Claude Code's Ctrl+V)
+        #      text/plain -> text pastes (terminal Shift+Insert); Claude Code turns the path into an image
+        #    Old path-only items are removed first so history doesn't fill with duplicates.
+        #    If no image showed up, fall back to a path-only item on top.
         escaped_path = filepath.replace("\\", "\\\\").replace('"', '\\"')
-        row = 1 if image_on_top else 0
+        attach = f'change(0, "text/plain", "{escaped_path}");' if image_on_top \
+            else f'insert(0, "{escaped_path}");'
         copyq_eval(f"""
         for (var i = 10; i >= 0; --i) {{
-            if (str(read("text/plain", i)) === "{escaped_path}") {{
+            if (str(read("?", i)).indexOf("image/png") < 0
+                    && str(read("text/plain", i)) === "{escaped_path}") {{
                 remove(i);
             }}
         }}
-        insert({row}, "{escaped_path}");
+        {attach}
+        select(0);
         """)
+
+        # 4. Primary selection gets the path too, so middle-click pastes it.
+        #    wl-copy forks and keeps serving it until something else is selected.
+        subprocess.run(["wl-copy", "--primary", filepath], check=False)
 
     except Exception as e:
         print(f"Error processing screenshot: {e}", file=sys.stderr)
