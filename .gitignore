@@ -12,3 +12,6 @@ ghostty/.config/ghostty/themes/noctalia
 nvim/.config/nvim/lua/matugen.lua
 noctalia/.config/noctalia/plugins/daily-wallpaper/downloads/
 __pycache__/
+
+# Private shell config, never commit (loaded by .zshrc/.bashrc if present)
+sh/.config/sh/*/local.sh

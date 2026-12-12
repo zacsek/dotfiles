@@ -32,6 +32,11 @@ for cfg in "${Configs[@]}"; do
     if [[ -f "$HOME/.config/sh/$cfg/$HOSTNAME.sh" ]]; then
         source "$HOME/.config/sh/$cfg/$HOSTNAME.sh"
     fi
+
+    # private, git-ignored additions
+    if [[ -f "$HOME/.config/sh/$cfg/local.sh" ]]; then
+        source "$HOME/.config/sh/$cfg/local.sh"
+    fi
 done
 
 # Forgejo CLI completion

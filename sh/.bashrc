@@ -31,6 +31,11 @@ for cfg in ${Configs[@]}; do
     if [ -f ~/.config/sh/$cfg/$HOSTNAME.sh ]; then
         . ~/.config/sh/$cfg/$HOSTNAME.sh
     fi
+
+    # private, git-ignored additions
+    if [ -f ~/.config/sh/$cfg/local.sh ]; then
+        . ~/.config/sh/$cfg/local.sh
+    fi
 done
 
 if [ $TILIX_ID ] || [ $VTE_VERSION ]; then
