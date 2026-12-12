@@ -32,9 +32,9 @@ binds {
 	Mod+H hotkey-overlay-title="Herdr" { spawn "/home/zacsek/.local/bin/herdr-app"; } // overrides F&F focus-left (arrows still work)
   Mod+S hotkey-overlay-title="Sublime Text" { spawn "subl"; }
 
-	// OpenWhispr dictation (mise install; shim path because niri's PATH lacks mise shims)
-	Mod+Alt+Space repeat=false hotkey-overlay-title="Dictation (OpenWhispr)" { spawn "/home/zacsek/.local/share/mise/shims/open-whispr" "--toggle-dictation"; }
-	Mod+Alt+Escape repeat=false hotkey-overlay-title="Cancel dictation" { spawn "/home/zacsek/.local/share/mise/shims/open-whispr" "--cancel-dictation"; }
+	// OpenWhispr dictation (first press starts the app hidden, see openwhispr.sh)
+	Mod+Alt+Space repeat=false hotkey-overlay-title="Dictation (OpenWhispr)" { spawn "/home/zacsek/.config/niri/openwhispr.sh" "toggle"; }
+	Mod+Alt+Escape repeat=false hotkey-overlay-title="Cancel dictation" { spawn "/home/zacsek/.config/niri/openwhispr.sh" "cancel"; }
 
 	// Open clipboard manager
 	Mod+Period hotkey-overlay-title="Clipboard" { spawn "copyq" "toggle"; }

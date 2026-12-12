@@ -59,3 +59,19 @@ window-rule {
   match app-id="factorio"
   open-fullscreen true
 }
+
+// OpenWhispr's recording overlay is transparent: without this, niri's focus ring
+// fills the whole window with colour. It also must not take focus from the paste target.
+window-rule {
+    match app-id="^open-whispr$" title="^Voice Recorder$"
+
+    open-floating true
+    open-focused false
+    // Negative x: the idle button is at the left of a wide transparent window, so the
+    // empty part goes off-screen. openwhispr-anchor.py keeps the corner on resize.
+    default-floating-position x=-140 y=4 relative-to="bottom-right"
+    draw-border-with-background false
+    focus-ring { off; }
+    border { off; }
+    shadow { off; }
+}

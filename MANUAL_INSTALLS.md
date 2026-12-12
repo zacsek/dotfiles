@@ -25,3 +25,18 @@ maestral gui
 ```
 
 *(Note: Maestral is already configured to autostart silently in `niri/cfg/autostart.kdl`)*
+
+---
+
+## OpenWhispr (voice dictation)
+
+`mise` installs the app itself (see `mise/.config/mise/config.toml`). It also needs **ydotool**, otherwise it shows a "Wayland Paste Setup" popup on every start:
+
+```bash
+sudo pacman -S ydotool
+systemctl --user enable --now ydotool.service
+```
+
+The popup also suggests joining the `input` group. That isn't needed, and it would let every program you run read all keystrokes.
+
+*(Note: OpenWhispr is not autostarted. `Mod+Alt+Space` starts it hidden on first use, see `niri/openwhispr.sh`)*
