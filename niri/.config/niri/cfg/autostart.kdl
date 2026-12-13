@@ -6,4 +6,5 @@
 
 spawn-at-startup "steam" "-silent"
 spawn-at-startup "maestral" "gui"
+spawn-at-startup "nextcloud" "--background"
 spawn-at-startup "copyq" "--start-server"
