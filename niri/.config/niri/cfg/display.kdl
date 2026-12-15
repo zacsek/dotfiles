@@ -9,3 +9,10 @@
 	mode "1920x1080@60.019" // Set resolution and refresh rate
 	scale 1 // No scaling (use 2 for HiDPI)
 }
+
+// Dell S3220DGF on the PC's DisplayPort (matched by name, so the connector number doesn't matter).
+// 165 Hz needs the direct DP link; the old KVM capped it at 60 Hz.
+output "Dell Inc. DELL S3220DGF D4FRM73" {
+	mode "2560x1440@165.080"
+	scale 1
+}

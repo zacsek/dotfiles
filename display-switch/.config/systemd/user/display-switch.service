@@ -1,0 +1,11 @@
+[Unit]
+Description=display-switch: switch monitor input when the USB switch moves the keyboard
+After=default.target
+
+[Service]
+ExecStart=%h/.local/bin/display_switch
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=default.target

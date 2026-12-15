@@ -12,6 +12,7 @@ Compatible with [dotfiles_ansible_installer](https://github.com/zacsek/dotfiles_
 |---|---|
 | [`screenshots`](./screenshots) | Automatic screenshot file path copier for Wayland/CopyQ |
 | [`kvm`](./kvm) | Keyboard-only KVM switch: share phoenix's keyboard/mouse with blade over SSH |
+| [`display-switch`](./display-switch) | Monitor follows the USB switch: [display-switch](https://github.com/haimgel/display-switch) config + user service (PC on DP, work laptop on HDMI 2) |
 | [`sh`](./sh) | Shell configurations (`zsh`, `bash`, aliases, completions, environment) |
 | [`nvim`](./nvim) | Neovim configuration based on [NvChad](https://nvchad.com/) |
 | [`vim`](./vim) | Classic Vim setup with plugins |

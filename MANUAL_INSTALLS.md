@@ -40,3 +40,17 @@ systemctl --user enable --now ydotool.service
 The popup also suggests joining the `input` group. That isn't needed, and it would let every program you run read all keystrokes.
 
 *(Note: OpenWhispr is not autostarted. `Mod+Alt+Space` starts it hidden on first use, see `niri/openwhispr.sh`)*
+
+---
+
+## display-switch (monitor follows the USB switch)
+
+The `display-switch` package holds only the config and the user service. Build the binary into `~/.local/bin`, then enable the service:
+
+```bash
+cargo install --locked --root ~/.local --git https://github.com/haimgel/display-switch
+stow -d ~/.dotfiles -t ~ display-switch
+systemctl --user enable --now display-switch.service
+```
+
+Needs read/write access to `/dev/i2c-*` (works out of the box here) and DDC/CI turned on in the monitor menu.
