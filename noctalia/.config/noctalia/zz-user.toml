@@ -22,8 +22,8 @@ radius_top_right = 0
 concave_edge_corners = true
 widget_spacing = 2
 capsule = false
-start = [ "updates", "workspaces", "taskbar" ]
-center = [ "clock" ]
+start = [ "updates", "ws-gap", "workspaces", "ws-gap", "taskbar" ]
+center = [ "clock", "clock-gap", "date" ]
 end = [
 	"tray", "notifications", "keybinds", "network", "bluetooth", "keyboard_layout",
 	"brightness", "volume",
@@ -48,6 +48,11 @@ focused_color = "primary"
 occupied_color = "secondary"
 empty_color = "secondary"
 
+# gap around the workspace dots
+[widget.ws-gap]
+type = "spacer"
+length = 10
+
 [widget.taskbar]
 only_active_workspace = true
 show_window_title = false
@@ -55,9 +60,19 @@ icon_scale = 0.8
 
 # ─── center ───
 
+# Day/month names follow LC_TIME (hu_HU; ~/.local/bin/noctalia drops LC_ALL); %~ capitalises
 [widget.clock]
-format = "{:%H:%M %a, %b %d}"
+format = "{:%H:%M}"
 tooltip_format = "{:%H:%M:%S}"
+
+[widget.clock-gap]
+type = "spacer"
+length = 10
+
+[widget.date]
+type = "clock"
+format = "{:%~A, %~b %d}"
+tooltip_format = "{:%Y. %B %-d., %A}"
 
 # ─── end ───
 
@@ -154,3 +169,4 @@ show_label = false
 # Daily Bing wallpaper + caption panel (v5 port of the v4 daily-wallpaper plugin)
 [plugins]
 enabled = [ "nzlov/daily-wallpaper" ]
+

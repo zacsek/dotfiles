@@ -1,0 +1,5 @@
+#!/bin/sh
+# Run Noctalia without the session-wide LC_ALL=en_US (from ~/.zprofile), so the bar
+# clock uses the system's Hungarian LC_TIME (/etc/locale.conf) for day/month names.
+# UI language still follows LANG=en_US. Shadows /usr/bin/noctalia via PATH.
+exec env -u LC_ALL LC_TIME=hu_HU.UTF-8 /usr/bin/noctalia "$@"
