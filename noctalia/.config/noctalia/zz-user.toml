@@ -22,12 +22,14 @@ radius_top_right = 0
 concave_edge_corners = true
 widget_spacing = 2
 capsule = false
-start = [ "updates", "ws-gap", "workspaces", "ws-gap", "taskbar" ]
+start = [ "updates", "gap", "workspaces", "gap", "taskbar" ]
 center = [ "clock", "clock-gap", "date" ]
 end = [
 	"tray", "notifications", "keybinds", "network", "bluetooth", "keyboard_layout",
 	"brightness", "volume",
+	"gap",
 	"sm-cpu", "sm-cpu-temp", "sm-gpu-temp", "sm-ram", "sm-disk", "sm-net-rx", "sm-net-tx",
+	"gap",
 	"battery", "control-center",
 ]
 
@@ -48,8 +50,8 @@ focused_color = "primary"
 occupied_color = "secondary"
 empty_color = "secondary"
 
-# gap around the workspace dots
-[widget.ws-gap]
+# 10px gap between bar groups
+[widget.gap]
 type = "spacer"
 length = 10
 
