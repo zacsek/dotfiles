@@ -3,6 +3,10 @@
 # Recreates the old v4 bar layout.
 # GUI changes (Super+S) go to ~/.local/state/noctalia/settings.toml and win over this file.
 
+# Weather, calendar header, sunrise/sunset (was set in v4)
+[location]
+address = "Esslingen am Neckar, Germany"
+
 # Same as v4 "enableDdcSupport": brightness control for external monitors
 [brightness]
 enable_ddcutil = true
@@ -23,7 +27,7 @@ concave_edge_corners = true
 widget_spacing = 2
 capsule = false
 start = [ "updates", "gap", "workspaces", "gap", "taskbar" ]
-center = [ "clock", "clock-gap", "date" ]
+center = [ "clock", "clock-gap", "date", "clock-gap", "weather" ]
 end = [
 	"tray", "notifications", "keybinds", "network", "bluetooth", "keyboard_layout",
 	"brightness", "volume",
