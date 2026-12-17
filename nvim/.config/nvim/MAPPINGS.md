@@ -149,3 +149,5 @@ This document lists all the active keymappings in your Neovim setup, combining N
  | `n`   | `ds{char}`                | Delete surrounding                  | `nvim-surround` |
  | `n`   | `cs{target}{replacement}` | Change surrounding                  | `nvim-surround` |
  | `v`   | `S{char}`                 | Add surrounding to visual selection | `nvim-surround` |
+ | `n/x` | `gl{motion}{char}`        | Align on char (e.g. `glip=`)        | `vim-easy-align` |
+ | `n`   | `:Subs`                   | Substitute keeping case variants    | `text-case.nvim` |
