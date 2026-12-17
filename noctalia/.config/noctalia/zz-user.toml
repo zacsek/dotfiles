@@ -1,0 +1,156 @@
+# Personal Noctalia v5 overrides, loaded after the Feathers and Flame base
+# (Noctalia merges every *.toml in this dir alphabetically; "zz-" makes this last).
+# Recreates the old v4 bar layout.
+# GUI changes (Super+S) go to ~/.local/state/noctalia/settings.toml and win over this file.
+
+# Same as v4 "enableDdcSupport": brightness control for external monitors
+[brightness]
+enable_ddcutil = true
+
+[bar.default]
+position = "top"
+thickness = 25
+background_opacity = 0.93
+font_scale = 1.1
+# Attached to the screen edge, full width (v4 "simple" bar), not floating
+margin_edge = 0
+margin_ends = 0
+# square at the screen edge, concave curves below the bar ends (v4 "outerCorners")
+radius = 12
+radius_top_left = 0
+radius_top_right = 0
+concave_edge_corners = true
+widget_spacing = 2
+capsule = false
+start = [ "updates", "workspaces", "taskbar" ]
+center = [ "clock" ]
+end = [
+	"tray", "notifications", "keybinds", "network", "bluetooth", "keyboard_layout",
+	"brightness", "volume",
+	"sm-cpu", "sm-cpu-temp", "sm-gpu-temp", "sm-ram", "sm-disk", "sm-net-rx", "sm-net-tx",
+	"battery", "control-center",
+]
+
+# ─── start ───
+
+# v4 plugin:arch-updater has no v5 equivalent: button that runs the same update command
+[widget.updates]
+type = "custom_button"
+glyph = "arrow-big-down-lines"
+tooltip = "Update system (paru + flatpak)"
+	[widget.updates.actions]
+	left = "exec ghostty -e bash -c 'echo \"Updating System...\"; paru; flatpak update; read -n 1 -p \"Press any key to exit...\"'"
+
+[widget.workspaces]
+label_source = "id"
+labels_only_when_occupied = true
+focused_color = "primary"
+occupied_color = "secondary"
+empty_color = "secondary"
+
+[widget.taskbar]
+only_active_workspace = true
+show_window_title = false
+icon_scale = 0.8
+
+# ─── center ───
+
+[widget.clock]
+format = "{:%H:%M %a, %b %d}"
+tooltip_format = "{:%H:%M:%S}"
+
+# ─── end ───
+
+[widget.tray]
+drawer = false
+hide_passive = false
+
+[widget.notifications]
+hide_when_no_unread = true
+
+# v4 plugin:keybind-cheatsheet has no v5 equivalent: show niri's hotkey overlay instead
+[widget.keybinds]
+type = "custom_button"
+glyph = "keyboard"
+tooltip = "Keybinds"
+	[widget.keybinds.actions]
+	left = "exec niri msg action show-hotkey-overlay"
+
+# v4 displayMode "onhover": icon only, label on hover
+[widget.network]
+show_label = false
+peek = true
+
+[widget.bluetooth]
+show_label = false
+peek = true
+
+[widget.keyboard_layout]
+show_glyph = true
+show_label = false
+display = "short"
+
+[widget.brightness]
+show_label = false
+peek = true
+
+[widget.volume]
+device = "output"
+show_label = false
+peek = true
+	[widget.volume.actions]
+	middle = "exec pwvucontrol || pavucontrol"
+
+# v4 SystemMonitor (compact): CPU usage + temp, GPU temp, RAM, /home disk %, network
+# Gauges only (network: icon only), no numbers; hover for the value
+[widget.sm-cpu]
+type = "sysmon"
+stat = "cpu_usage"
+visualization = "gauge"
+show_value = false
+
+[widget.sm-cpu-temp]
+type = "sysmon"
+stat = "cpu_temp"
+visualization = "gauge"
+show_value = false
+
+[widget.sm-gpu-temp]
+type = "sysmon"
+stat = "gpu_temp"
+visualization = "gauge"
+show_value = false
+
+[widget.sm-ram]
+type = "sysmon"
+stat = "ram_used"
+visualization = "gauge"
+show_value = false
+
+[widget.sm-disk]
+type = "sysmon"
+stat = "disk_used_pct"
+visualization = "gauge"
+show_value = false
+path = "/home"
+
+[widget.sm-net-rx]
+type = "sysmon"
+stat = "net_rx"
+visualization = "none"
+show_value = false
+
+[widget.sm-net-tx]
+type = "sysmon"
+stat = "net_tx"
+visualization = "none"
+show_value = false
+
+[widget.battery]
+display_mode = "graphic"
+show_label = false
+
+# ─── plugins ───
+# Daily Bing wallpaper + caption panel (v5 port of the v4 daily-wallpaper plugin)
+[plugins]
+enabled = [ "nzlov/daily-wallpaper" ]

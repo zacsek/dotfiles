@@ -6,11 +6,11 @@
 
 binds {
 	// ─── Noctalia ───
-	// See available: qs -c noctalia-shell ipc show
+	// See available: noctalia msg --help
 	// Example:
-	// Mod+Shift+Ctrl+Alt+Space hotkey-overlay-title="Emoji Picker" { spawn-sh "qs -c noctalia-shell ipc call launcher emoji"; }
-	Mod+Shift+C hotkey-overlay-title="Noctalia Control Center" { spawn-sh "qs -c noctalia-shell ipc call controlCenter toggle"; }
-	Ctrl+Alt+Delete repeat=false hotkey-overlay-title="Session Menu" { spawn-sh "qs -c noctalia-shell ipc call sessionMenu toggle"; }
+	// Mod+Shift+Ctrl+Alt+Space hotkey-overlay-title="Emoji Picker" { spawn-sh "noctalia msg panel-toggle launcher /emo"; }
+	Mod+Shift+C hotkey-overlay-title="Noctalia Control Center" { spawn-sh "noctalia msg panel-toggle control-center"; }
+	Ctrl+Alt+Delete repeat=false hotkey-overlay-title="Session Menu" { spawn-sh "noctalia msg panel-toggle session"; }
 
 
 
@@ -20,7 +20,7 @@ binds {
 
 	// ─── Applications ───
 	// Run applications with keybinds
-	Mod+Slash hotkey-overlay-title="Keybind Cheatsheet" { spawn-sh "qs -c noctalia-shell ipc call plugin:keybind-cheatsheet toggle"; }
+	Mod+Slash hotkey-overlay-title="Keybind Cheatsheet" { spawn-sh "niri msg action show-hotkey-overlay"; }
 	Mod+Return hotkey-overlay-title="Open Ghostty" { spawn "ghostty"; }
 	Mod+B hotkey-overlay-title="Google Chrome" { spawn "google-chrome-stable"; }
 	Mod+Shift+B hotkey-overlay-title="Google Chrome (Incognito)" { spawn "google-chrome-stable" "--incognito"; }
@@ -71,15 +71,15 @@ binds {
 	Mod+Ctrl+8 hotkey-overlay-title=null { spawn-sh "bash /home/zacsek/.local/share/feathers-and-flame/script/cmd/wallpaper.sh preset 8"; }
 	Mod+Ctrl+9 hotkey-overlay-title=null { spawn-sh "bash /home/zacsek/.local/share/feathers-and-flame/script/cmd/wallpaper.sh preset 9"; }
 	Mod+Ctrl+0 hotkey-overlay-title=null { spawn-sh "bash /home/zacsek/.local/share/feathers-and-flame/script/cmd/wallpaper.sh preset 0"; }
-	Mod+Shift+W hotkey-overlay-title="Wallpaper Info" { spawn-sh "bash ~/.config/noctalia/plugins/daily-wallpaper/wallpaper-info.sh"; }
+	Mod+Shift+W hotkey-overlay-title="Wallpaper Info" { spawn-sh "noctalia msg panel-toggle nzlov/daily-wallpaper:panel"; }
 
 	// Lock screen and Overview remappings
-	Mod+L hotkey-overlay-title="Lock Screen" { spawn-sh "qs -c noctalia-shell ipc call lockScreen lock"; }
+	Mod+L hotkey-overlay-title="Lock Screen" { spawn-sh "noctalia msg session lock"; }
 	Mod+Shift+O hotkey-overlay-title="Toggle Overview" { toggle-overview; }
 
-	// Reload Niri configuration and refresh Noctalia Keybind Cheatsheet
-	Mod+Ctrl+R hotkey-overlay-title="Reload Config & Cheatsheet" {
-		spawn-sh "niri msg action load-config-file && qs -c noctalia-shell ipc call plugin:keybind-cheatsheet refresh";
+	// Reload Niri configuration
+	Mod+Ctrl+R hotkey-overlay-title="Reload Config" {
+		spawn-sh "niri msg action load-config-file";
 	}
 
 	// Custom Screenshot Mapping

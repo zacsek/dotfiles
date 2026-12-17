@@ -27,3 +27,11 @@ output_path = "~/.config/qt5ct/colors/noctalia.conf"
 [templates.qt6ct]
 input_path = "~/.local/share/feathers-and-flame/templates/qt/qtct.conf"
 output_path = "~/.config/qt6ct/colors/noctalia.conf"
+
+[templates.sddm]
+input_path = "/usr/share/sddm/themes/noctalia/theme.template.conf"
+output_path = "/usr/share/sddm/themes/noctalia/theme.conf"
+
+[templates.gum]
+input_path = "/home/zacsek/.local/share/feathers-and-flame/templates/gum/gum-theme.kdl"
+output_path = "/home/zacsek/.local/share/feathers-and-flame/script/helpers/state/gum/gum-theme.kdl"

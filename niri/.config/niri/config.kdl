@@ -36,3 +36,8 @@ workspace "5"
 
 include "./noctalia.kdl"
 
+
+// These keybinds were moved from the system file to make user configuration easier.
+// You are encouraged to copy them yourself into your existing niri/cfg/keybinds.kdl when convenient.
+// If you do so, you can then safely remove MOVED-SYSTEM-KEYBINDS.kdl, this comment, and the line below:
+include "./cfg/MOVED-SYSTEM-KEYBINDS.kdl"
