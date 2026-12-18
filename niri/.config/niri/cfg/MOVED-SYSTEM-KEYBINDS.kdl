@@ -20,11 +20,10 @@ binds {
 	// See: https://serpentdagger.com/pages/content/digital-privacy-for-normal-people.html
 	// More specifically: https://privacytests.org/
 	// I suggest trying librewolf as a fallback if something isn't working, as it's almost as good.
-	Mod+B            repeat=false hotkey-overlay-title="Open Browser							( <span background=\"#303030\"><tt>+Shift</tt></span>: Private )" { spawn "~/.local/share/applications/start-mullvad-browser.desktop"; }
-	Mod+Shift+B      repeat=false hotkey-overlay-title=null                       { spawn "~/.local/share/applications/start-tor-browser.desktop"; }
+	// Mod+B, Mod+Shift+B: Chrome, defined in keybinds.kdl
 
 	// Terminal
-	Mod+Return       repeat=false hotkey-overlay-title="Open Terminal"            { spawn "alacritty"; }
+	// Mod+Return: Ghostty, defined in keybinds.kdl
 	Mod+N            repeat=false hotkey-overlay-title="Open LazyVim"             { spawn-sh "alacritty -e nvim"; }
 
 	// ─── Misc Applications ───
